@@ -3,36 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ROOTS: research conferences as trees you can explore</title>
+<title>ROOTS: every paper at a conference, on one tree</title>
 <meta name="description" content="Interactive trees of NeurIPS and ICLR papers. Explore research topics, review scores and trends.">
-<meta property="og:title" content="ROOTS: research conferences as trees you can explore"><meta property="og:description" content="Interactive trees of NeurIPS and ICLR papers. Explore research topics, review scores and trends."><meta property="og:type" content="website">
+<meta property="og:title" content="ROOTS: every paper at a conference, on one tree"><meta property="og:description" content="Interactive trees of NeurIPS and ICLR papers. Explore research topics, review scores and trends."><meta property="og:type" content="website">
 <meta property="og:image" content="https://waqi786.github.io/ALL_TOOLS/assets/previews/neurips-2025.webp">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <script>try{var t=localStorage.getItem("roots-site-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
 <body>
-<div class="wrap">
-<header class="top"><a class="brand" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 5C13 13 5 12 5 20M13 5C13 13 21 12 21 20M13 5V20" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="13" cy="5" r="4" fill="#1a8f50"/><circle cx="5" cy="21" r="3.2" fill="#d73027"/><circle cx="13" cy="21" r="3.2" fill="#e8b92a"/><circle cx="21" cy="21" r="3.2" fill="#4fb35f"/></svg><span>ROOTS</span></a>
-<a href="#cards">Tools</a><a href="#talk">Comments</a>
-<button class="icon" id="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></header>
-<main>
-<section class="hero"><h1>See a whole conference as one tree</h1>
-<p>ROOTS groups thousands of papers by idea, from broad areas down to single papers, and shows how reviewers scored them. Pick a conference to start.</p>
-<svg class="trunk" id="trunk" aria-hidden="true"></svg></section>
-<section class="cards" id="cards" aria-label="Tools"></section>
-<section class="sec"><h2>New here? Start like this</h2>
-<ol class="how">
-<li style="--c:#d73027"><b>Open a tool</b><span>It runs in your browser. No account and nothing to install.</span></li>
-<li style="--c:#e8b92a"><b>Click a topic</b><span>The tree zooms into that branch. Keep clicking until you reach single papers, or search for a title.</span></li>
-<li style="--c:#1a8f50"><b>Tell us what you think</b><span>The questionnaire and comments open beside the tool, so you can answer while you explore.</span></li>
-</ol></section>
-<section class="sec" id="talk"><h2>Comments</h2>
-<p class="lead">Questions, problems and ideas are all welcome. No GitHub account? The questionnaire inside the NeurIPS 2025 and ICLR 2027 tools works without one.</p>
+<section class="hero"><canvas id="tree" role="img" aria-label="The ROOTS tree of NeurIPS 2025, coloured by average review score"></canvas>
+<header class="top wrap"><a class="brand" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 5C13 13 5 12 5 20M13 5C13 13 21 12 21 20M13 5V20" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="13" cy="5" r="4" fill="#1a8f50"/><circle cx="5" cy="21" r="3.2" fill="#d73027"/><circle cx="13" cy="21" r="3.2" fill="#e8b92a"/><circle cx="21" cy="21" r="3.2" fill="#4fb35f"/></svg><span>ROOTS</span></a>
+<a href="#tools">Tools</a><a href="tools/neurips-2025/ROOTS_draft.pdf" target="_blank" rel="noopener">Paper</a><a href="#talk">Comments</a><button class="icon" id="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></header>
+<div class="mid wrap"><h1>Every paper at a conference, on one tree</h1>
+<p>ROOTS sorts thousands of papers by idea and shows how reviewers scored each topic. This is NeurIPS 2025. Point at a node to read its topic.</p>
+<div class="go2"><a class="btn go" href="#tools">Explore the tools</a><a class="btn" href="tools/neurips-2025/ROOTS_draft.pdf" target="_blank" rel="noopener">Read the paper draft</a></div></div>
+<div class="tip" id="tip" hidden></div></section>
+<main class="wrap">
+<section class="sec" id="tools"><h2>Choose a conference</h2>
+<p class="lead">Each tool opens in your browser, with nothing to install. They hold a lot of data, so a laptop works best.</p>
+<div class="tools" id="cards"></div></section>
+<section class="paper"><a class="page" href="tools/neurips-2025/ROOTS_draft.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/previews/draft.webp" alt="First page of the ROOTS paper draft" loading="lazy" width="935" height="1210"></a>
+<div><h2>ROOTS: An Ultra-Fine-Grained Entailment Map of Papers with Reviewer Scores</h2>
+<p class="by">Waqar Ali and Haw-Shiuan Chang</p>
+<p class="lead">The draft explains how the tree is built, how its topic sentences are checked, and what the reviewer scores can and cannot tell you.</p>
+<p class="go2"><a class="btn go" href="tools/neurips-2025/ROOTS_draft.pdf" target="_blank" rel="noopener">Read the draft (PDF)</a><a class="btn" href="https://github.com/waqi786/All_Papers_5286_2025_Neurips">Code for the paper</a></p></div></section>
+<section class="sec" id="talk"><h2>Tell us what you think</h2>
+<p class="lead">Questions, problems and ideas are all welcome. No GitHub account? The NeurIPS 2025 and ICLR 2027 questionnaires work without one.</p>
 <div id="comments"></div></section>
 </main>
-<footer class="foot"><span>ROOTS: Ratings Over Organized Topic Sentences. Built by <a href="https://waqar-ali-chi.vercel.app/">Waqar Ali</a>.</span>
-<a href="tools/neurips-2025/ROOTS_draft.pdf">Read the paper (draft)</a><a href="https://github.com/waqi786/ALL_TOOLS">Website code</a></footer>
-</div>
-<script src="tools.js"></script><script src="assets/site.js"></script>
+<div class="wrap"><footer class="foot"><span>ROOTS: Ratings Over Organized Topic Sentences. Website by <a href="https://waqar-ali-chi.vercel.app/">Waqar Ali</a>.</span>
+<a href="tools/neurips-2025/ROOTS_draft.pdf" target="_blank" rel="noopener">Paper draft</a><a href="privacy.html">Privacy</a><a href="https://github.com/waqi786/ALL_TOOLS">Website code</a></footer></div>
+<script src="tools.js"></script><script src="assets/track.js"></script><script src="assets/site.js"></script>
 </body></html>

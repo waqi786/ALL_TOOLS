@@ -1,0 +1,20 @@
+name: Update visit totals
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  totals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write CSV files
+        run: python3 analytics/fetch.py
+      - name: Save
+        run: |
+          git config user.name waqi786
+          git config user.email waqi786@users.noreply.github.com
+          git add data
+          git diff --cached --quiet || (git commit -m "Update visit totals" && git pull --rebase && git push)
