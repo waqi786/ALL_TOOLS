@@ -11,32 +11,34 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/tree.json?d=2" as="fetch" crossorigin>
-<link rel="stylesheet" href="assets/site.css?h=960ca874">
+<link rel="preload" href="assets/trees.json?d=4" as="fetch" crossorigin>
+<link rel="stylesheet" href="assets/site.css?h=8c8094de">
 <script>try{var t=localStorage.getItem("roots-site-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 7C15 15 6 14 6 22M15 7C15 15 24 14 24 22M15 7V22" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="15" cy="6" r="4.6" fill="#f8bc14"/><circle cx="6" cy="24" r="3.9" fill="#d93a12"/><circle cx="15" cy="24" r="3.9" fill="#f8bc14"/><circle cx="24" cy="24" r="3.9" fill="#3fb56b"/></svg><span>ROOTS</span></a><nav aria-label="Main"><a href="#tools">Tools</a><a href="tools/neurips-2025/ROOTS_draft.pdf" target="_blank" rel="noopener">Paper</a><a href="#talk">Comments</a></nav><button class="icon" id="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 7C15 15 6 14 6 22M15 7C15 15 24 14 24 22M15 7V22" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="15" cy="6" r="4.6" fill="#f8bc14"/><circle cx="6" cy="24" r="3.9" fill="#d93a12"/><circle cx="15" cy="24" r="3.9" fill="#f8bc14"/><circle cx="24" cy="24" r="3.9" fill="#3fb56b"/></svg><span>ROOTS</span></a><nav aria-label="Main"><a href="#tools">Tools</a><a class="opt" href="tools/neurips-2025/ROOTS_draft.pdf" target="_blank" rel="noopener">Paper</a><a class="opt" href="#talk">Comments</a><a class="btn go" href="#answer">Questionnaire</a></nav><button class="icon" id="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></div></header>
 <main>
 <section class="hero wrap"><h1>Every paper at a conference, on one tree</h1>
-<p class="sub">ROOTS sorts thousands of papers by idea, from broad fields down to single papers, and shows how reviewers scored each one.</p>
-<div class="pair"><a class="btn go" href="#tools">Explore the tools</a><a class="btn" href="tools/neurips-2025/ROOTS_draft.pdf" target="_blank" rel="noopener">Read the paper draft</a></div>
-<div class="crown" id="crown"><canvas id="tree" role="img" aria-label="Tree of the 5,286 NeurIPS 2025 papers, coloured by average review score"></canvas>
-<ul class="key" aria-label="Colours"><li style="--c:#d93a12">Lower rating</li><li style="--c:#f8bc14">Middle</li><li style="--c:#3fb56b">Higher rating</li></ul>
-<p class="what">All 5,286 NeurIPS 2025 papers. Point at a node to read its topic.</p>
-<div class="tip" id="tip" hidden></div></div></section>
+<p class="sub">ROOTS sorts thousands of papers by idea and shows how reviewers scored them. Every branch is a conference, every leaf is a research topic.</p>
+<div class="pair"><a class="btn go" href="#tools">Explore the tools</a><a class="btn" href="#answer">Fill the questionnaire</a></div>
+<div class="crown" id="crown"><canvas id="tree" role="img" aria-label="A tree with one branch for each conference in ROOTS. Its leaves are research topics, coloured red, yellow or green."></canvas>
+<div id="signs"></div><div class="tip" id="tip" hidden></div></div></section>
 <section class="wrap" id="tools" aria-labelledby="th"><h2 class="sr" id="th">Tools</h2><svg class="roots up" id="roots" aria-hidden="true"></svg><div class="cards" id="cards"></div></section>
+<section class="answer" id="answer" aria-labelledby="qh"><div class="wrap"><div class="say"><h2 id="qh">Tried a tool? Tell us how it went</h2>
+<p class="lead">Your answers decide what we improve next. The questionnaire takes 2-3 minutes.</p>
+<ol><li><b>Open a tool</b> and look around for a few minutes.</li><li><b>Choose it here</b> and start the questionnaire.</li><li><b>Answer honestly.</b> There are no right or wrong answers.</li></ol></div>
+<div class="survey" id="survey"></div></div></section>
 <section class="sec wrap"><h2>What do you want to find out?</h2><div class="look" id="look"></div></section>
 <section class="band"><div class="wrap"><div class="txt"><h2>ROOTS: An Ultra-Fine-Grained Entailment Map of Papers with Reviewer Scores</h2>
 <p class="by">Waqar Ali and Haw-Shiuan Chang</p>
 <p class="lead">The draft explains how the tree is built, how its topic sentences are checked, and what the reviewer scores can and cannot tell you.</p>
 <div class="pair"><a class="btn go" href="tools/neurips-2025/ROOTS_draft.pdf" target="_blank" rel="noopener">Read the draft (PDF)</a><a class="btn" href="https://github.com/waqi786/All_Papers_5286_2025_Neurips">Code for the paper</a></div></div>
 <a class="sheets" href="tools/neurips-2025/ROOTS_draft.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/previews/draft-2.webp" alt="" loading="lazy" width="745" height="1053"><img src="assets/previews/draft-1.webp" alt="" loading="lazy" width="745" height="1053"></a></div></section>
-<section class="sec wrap" id="talk"><h2>Tell us what you think</h2>
+<section class="sec wrap" id="talk"><h2>Comments</h2>
 <p class="lead">Questions, problems and ideas are all welcome. No GitHub account? The NeurIPS 2025 and ICLR 2027 questionnaires work without one.</p>
 <div id="comments"></div></section>
 </main>
 <div class="wrap"><footer class="foot"><span>ROOTS: Ratings Over Organized Topic Sentences. Website by <a href="https://waqar-ali-chi.vercel.app/">Waqar Ali</a>.</span>
 <a href="tools/neurips-2025/ROOTS_draft.pdf" target="_blank" rel="noopener">Paper draft</a><a href="privacy.html">Privacy</a><a href="https://github.com/waqi786/ALL_TOOLS">Website code</a></footer></div>
-<script src="tools.js?h=b0c375d2"></script><script src="assets/track.js?h=8ff2fa62"></script><script src="assets/site.js?h=5ccd1527"></script>
+<script src="tools.js?h=26fb731b"></script><script src="assets/track.js?h=8ff2fa62"></script><script src="assets/site.js?h=01d80e9d"></script>
 </body></html>

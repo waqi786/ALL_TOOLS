@@ -2,6 +2,8 @@
    path            folder of the tool, opened exactly as it is
    questionnaire   full Google Forms link ending in /viewform, or "" if there is no form yet
    paper           link to the paper or draft, or ""
+   leaves          what the leaf colours of its tree mean: [red, yellow, green]
+                   The tree itself comes from assets/trees.json. Without an entry there, a plain young tree is drawn.
    study           true = the tool belongs to the questionnaire study. Its consent form promises that the
                    tool sends no information to the research team, so nothing is counted on its page.
                    Change it to false only after the consent form has been updated. */
@@ -12,10 +14,10 @@ window.SITE = {
   tools: [
     {
       id: "neurips-2025",
+      leaves: ["Lower rating", "Middle", "Higher rating"],
       venue: "NeurIPS 2025",
       title: "Mapping NeurIPS 2025 Reviews",
       question: "Which research topics did reviewers score higher?",
-      tint: "#f8bc14",
       study: true,
       paper: "tools/neurips-2025/ROOTS_draft.pdf",
       about: "A map of 5,286 NeurIPS 2025 papers, from broad areas down to single papers, coloured by review score.",
@@ -28,15 +30,15 @@ window.SITE = {
       size: "14 MB",
       path: "tools/neurips-2025/",
       preview: "assets/previews/neurips-2025.webp",
-      previewAlt: "Radial tree of NeurIPS 2025 papers with nodes coloured by average rating",
+      previewAlt: "Tree of NeurIPS 2025 papers, from one root at the top to single papers at the bottom, with nodes coloured by average rating",
       questionnaire: "https://docs.google.com/forms/d/e/1FAIpQLSc71D2JAlITxPlMuec60EC3WoruaVwz1kYL8ONNa4VuDPCzxA/viewform"
     },
     {
       id: "neurips-2021-2025",
+      leaves: ["Shrinking", "Steady", "Growing"],
       venue: "NeurIPS 2021-2025",
       title: "Tracking NeurIPS Topic Shift",
       question: "How did research topics move over five years?",
-      tint: "#3fb56b",
       study: false,
       paper: "",
       about: "Papers from 2021 to 2025 placed on one tree, so you can watch topics grow, shrink or disappear.",
@@ -58,10 +60,10 @@ window.SITE = {
     },
     {
       id: "iclr-2027",
+      leaves: ["Fewer accepted", "Middle", "More accepted"],
       venue: "ICLR 2027",
       title: "Charting ICLR 2027 Decisions",
       question: "What did reviewers criticise, and what got accepted?",
-      tint: "#3d2f9c",
       study: true,
       paper: "tools/neurips-2025/ROOTS_draft.pdf",
       about: "A map of every reviewed ICLR 2027 submission, with scores, decisions, rebuttals and reviewer criticism.",
