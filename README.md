@@ -15,6 +15,7 @@ ROOTS (Ratings Over Organized Topic Sentences) turns a conference into a tree of
 1. Put its HTML in a new folder, for example `tools/acl-2027/index.html`.
 2. Add a 1600 x 1000 picture to `assets/previews/`.
 3. Copy one entry in `tools.js` and change the text. The card, tool page, questionnaire and comments appear by themselves.
+4. Run `python3 stamp.py`, so returning visitors get the new files at once.
 
 ## Questionnaire and comments
 

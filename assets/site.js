@@ -52,7 +52,7 @@ function comments(box,only){
 /* home: the real NeurIPS 2025 tree, drawn once and turned slowly */
 function tree(){
   const cv=$("#tree"),tip=$("#tip"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  fetch("assets/tree.json").then(r=>r.json()).then(D=>{
+  fetch("assets/tree.json",{cache:"no-cache"}).then(r=>r.json()).then(D=>{
     const N=D.p.length,lv=[],kids=[];let k=0;D.lv.forEach((n,i)=>{for(let j=0;j<n;j++)lv[k++]=i});D.p.forEach((p,i)=>{if(p>=0)(kids[p]=kids[p]||[]).push(i)});
     const sorted=D.r.slice().sort((a,b)=>a-b),qs=[.06,.2,.38,.6,.8,.94].map(q=>sorted[Math.floor(q*N)]),col=v=>{let i=0;while(i<6&&v>=qs[i])i++;return DOTS[i]};
     const lcol=v=>DOTS[v<3.5?0:v<3.9?1:v<4.2?2:v<4.4?3:v<4.6?4:v<5?5:6];

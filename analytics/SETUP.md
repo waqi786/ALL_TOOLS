@@ -3,7 +3,7 @@
 1. Open https://sheets.new and name the sheet `ROOTS visits`.
 2. **Extensions > Apps Script**. Delete what is there, paste all of `analytics/Code.gs`, press Save.
 3. **Deploy > New deployment > Web app**. Execute as: **Me**. Who has access: **Anyone**. Press Deploy and allow access.
-4. Copy the web app link (it ends in `/exec`) into `tools.js`: `analytics: "https://script.google.com/macros/s/.../exec"`. Commit.
+4. Copy the web app link (it ends in `/exec`) into `tools.js`: `analytics: "https://script.google.com/macros/s/.../exec"`. Commit. Browsers may keep the old `tools.js` for about 10 minutes.
 
 Then open the website, wait 15 seconds, and look at the `visits` tab of the sheet.
 
