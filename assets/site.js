@@ -18,33 +18,34 @@ function load(){
     .then(a=>a.filter(x=>!x.pull_request&&/^\[ROOTS/.test(x.title)))
     .catch(e=>{cache=null;throw e}));
 }
+const KINDS=[["Idea",GREEN,"What should we add or change?"],["Problem",RED,"What went wrong, and where in the tool?"],["Question",BLUE,"What would you like to know?"],["Praise",GOLD,"What did you like?"]];
 function comments(box,only){
-  const talk=el("div","talk"),f=el("form","write"),list=el("div","list");
-  let sel=null;
-  if(!only){const l=el("label",null,"Tool");sel=el("select");S.tools.forEach(t=>{const o=el("option",null,nameOf(t));o.value=t.id;sel.append(o)});l.append(sel);f.append(l)}
-  const l2=el("label",null,"Your comment"),ta=el("textarea");ta.maxLength=1500;ta.required=true;ta.placeholder="What worked, what was confusing, what is missing?";l2.append(ta);
-  const err=el("p","err");err.hidden=true;err.setAttribute("role","alert");
-  const b=el("button","btn go","Continue on GitHub");b.type="submit";
-  f.noValidate=true;
-  f.append(l2,err,b,el("p","note","GitHub opens with your comment filled in. Press Create there to publish it under your GitHub name. Everyone can read it."));
-  ta.oninput=()=>{err.hidden=true;K.set("comment_started",1)};
+  const talk=el("div","talk"+(only?" slim":"")),f=el("form","write"),list=el("div","list");let kind=KINDS[0],tool=only||S.tools[0];
+  /* a row of choices, works with keyboard and screen readers like any radio group */
+  const choose=(title,name,items,cls,pick)=>{const s=el("fieldset",cls);s.append(el("legend",null,title));const r=el("div","chips");items.forEach(([label,value,color],i)=>{const l=el("label"),n=el("input");n.type="radio";n.name=name;n.checked=!i;n.onchange=()=>pick(value);if(color)l.style.setProperty("--c",color);l.append(n,el("span",null,label));r.append(l)});s.append(r);return s};
+  const ta=el("textarea"),lab=el("label","words"),count=el("span","count","0 / 1500"),err=el("p","err"),b=el("button","btn go","Post on GitHub"),foot=el("div","end");
+  ta.maxLength=1500;ta.required=true;ta.placeholder=kind[2];lab.append(el("span",null,"Your comment"),ta);err.hidden=true;err.setAttribute("role","alert");b.type="submit";f.noValidate=true;
+  f.append(choose("What is it about?","kind"+(only?"-side":""),KINDS.map(k=>[k[0],k,k[1]]),"kinds",k=>{kind=k;ta.placeholder=k[2]}));
+  if(!only)f.append(choose("Which tool?","tool",S.tools.map(t=>[t.venue,t]),"which",t=>{tool=t}));
+  foot.append(el("p","note","GitHub opens with your comment ready. Press Create there. It is public, under your GitHub name."),b);f.append(lab,count,err,foot);
+  ta.oninput=()=>{err.hidden=true;ta.removeAttribute("aria-invalid");count.textContent=ta.value.length+" / 1500";K.set("comment_started",1)};
   f.onsubmit=e=>{e.preventDefault();const text=ta.value.trim();
-    if(!text){err.textContent="Write a comment first.";err.hidden=false;ta.focus();return}
-    const t=only||S.tools.find(x=>x.id===sel.value),first=text.split("\n")[0].slice(0,70);
-    const q=new URLSearchParams({title:"["+nameOf(t)+"] "+first,body:text});
+    if(!text){err.textContent="Write a comment first.";err.hidden=false;ta.setAttribute("aria-invalid","true");ta.focus();return}
+    const q=new URLSearchParams({title:"["+nameOf(tool)+"] "+kind[0]+": "+text.split("\n")[0].slice(0,70),body:text});
     K.add("comment_sent_to_github");window.open("https://github.com/"+S.repo+"/issues/new?"+q,"_blank","noopener");cache=null};
   talk.append(f,list);box.replaceChildren(talk);
-  const say=t=>list.replaceChildren(el("p","empty",t));
-  const show=()=>{say("Loading comments...");load().then(all=>{
+  const say=(t,x)=>{const d=el("div","empty"),i=el("div","sprout");i.setAttribute("aria-hidden","true");i.innerHTML='<svg viewBox="0 0 120 96"><ellipse cx="60" cy="90" rx="56" ry="6" fill="var(--ground)"/><path d="M58 90C58 66 57 58 60 40C62 58 62 66 62 90Z" fill="var(--branch)"/><path d="M60 58C40 60 26 48 22 28C44 28 58 38 60 58Z" fill="#3fb56b"/><path d="M60 50C62 28 76 14 98 10C100 34 86 50 60 50Z" fill="#f8bc14"/><path d="M60 42C50 32 48 18 56 4C68 14 70 30 60 42Z" fill="#d93a12"/></svg>';d.append(i,el("b",null,t));if(x)d.append(x);list.replaceChildren(d)};
+  const show=()=>{list.replaceChildren(el("p","note","Loading comments..."));load().then(all=>{
       const a=only?all.filter(x=>x.title.startsWith("["+nameOf(only)+"]")):all;
-      if(!a.length)return say("No comments yet. Yours can be the first.");
+      if(!a.length)return say("No comments yet",el("p",null,"Yours can be the first leaf."));
       list.replaceChildren(...a.map(x=>{
-        const c=el("article","cm"),w=el("div","who"),im=el("img");im.src=x.user.avatar_url;im.alt="";im.loading="lazy";
-        w.append(im,el("b",null,x.user.login),el("span",null,(x.title.match(/^\[([^\]]+)\]/)||[])[1]||""),
-          el("span",null,new Date(x.created_at).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})));
-        const g=el("a",null,x.comments?"Read "+x.comments+(x.comments===1?" reply":" replies"):"Reply on GitHub");g.href=x.html_url;g.target="_blank";g.rel="noopener";
-        c.append(w,el("p",null,x.body||x.title.replace(/^\[[^\]]+\]\s*/,"")),g);return c}))
-    }).catch(()=>{say("Comments could not be loaded right now. ");const a=el("a",null,"Read them on GitHub");a.href="https://github.com/"+S.repo+"/issues";a.target="_blank";a.rel="noopener";list.firstChild.append(a)})};
+        const c=el("article","cm"),w=el("div","who"),n=el("div"),im=el("img"),k=KINDS.find(k=>x.title.includes("] "+k[0]+":")),on=(x.title.match(/^\[([^\]]+)\]/)||[])[1]||"";
+        im.src=x.user.avatar_url;im.alt="";im.loading="lazy";im.width=im.height=40;c.style.setProperty("--c",k?k[1]:BLUE);
+        n.append(el("b",null,x.user.login),el("span",null,new Date(x.created_at).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})));w.append(im,n);if(k)w.append(el("span","tag",k[0]));
+        const g=el("a","link",x.comments?"Read "+x.comments+(x.comments===1?" reply":" replies"):"Reply");g.href=x.html_url;g.target="_blank";g.rel="noopener";
+        const z=el("div","under");if(!only)z.append(el("span",null,on));z.append(g);
+        c.append(w,el("p",null,x.body||x.title.replace(/^\[[^\]]+\]\s*/,"")),z);return c}))
+    }).catch(()=>{const a=el("a","link","Read them on GitHub");a.href="https://github.com/"+S.repo+"/issues";a.target="_blank";a.rel="noopener";say("Comments could not be loaded",a)})};
   show();
   window.addEventListener("focus",()=>{if(box.isConnected&&!cache)show()});
 }
